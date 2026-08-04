@@ -1,0 +1,25 @@
+name: Playwright Table Sum
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 24f3001946@ds.study.iitm.ac.in
+        run: echo "Starting Playwright"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm install
+
+      - run: npx playwright install --with-deps
+
+      - run: node scrape.js
